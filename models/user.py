@@ -22,8 +22,9 @@ class User:
         err = validate_name(self.name)
         if err:
             return err
-        # BUG: validate_email("") returns None (no error) — empty email is accepted
-        # KNOWN_CORRECT: validate_email should return an error for empty strings.
+        # Explicitly reject empty email strings before calling validate_email
+        if not self.email or not self.email.strip():
+            return "Email cannot be empty"
         err = validate_email(self.email)
         if err:
             return err
